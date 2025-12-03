@@ -1,0 +1,38 @@
+mutation AddSeriesReview($seriesId: UUID!, $userId: UUID!, $rating: Int!, $comment: String!) @auth(level: USER) {
+  seriesReview_insert(data: { seriesId: $seriesId, userId: $userId, rating: $rating, comment: $comment, createdAt_expr: "request.time" })
+}
+
+query ListSeries @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  seriess {
+    id
+    title
+    description
+    genre
+    rating
+    thumbnailUrl
+  }
+}
+
+mutation UpdateEpisodeProgress($episodeId: UUID!, $userId: UUID!, $progressSeconds: Int!) @auth(level: USER) {
+  watchHistory_upsert(
+    data: {
+      episodeId: $episodeId
+      userId: $userId
+      progressSeconds: $progressSeconds
+      watchedAt_expr: "request.time"
+    }
+  )
+}
+
+query GetFavoriteSeriesForUser($userId: UUID!) @auth(level: USER) {
+  favoriteSeriess(where: { userId: { eq: $userId } }) {
+    series {
+      id
+      title
+      description
+      genre
+      rating
+      thumbnailUrl
+    }
+  }
+}

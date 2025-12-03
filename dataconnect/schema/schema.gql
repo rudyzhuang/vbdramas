@@ -1,0 +1,56 @@
+type User @table {
+  username: String!
+  email: String
+  profilePictureUrl: String
+  createdAt: Timestamp!
+}
+
+type Series @table {
+  title: String!
+  description: String!
+  genre: String!
+  thumbnailUrl: String!
+  rating: Float
+  director: String
+  createdAt: Timestamp!
+  lastUpdatedAt: Timestamp!
+}
+
+type Episode @table {
+  series: Series
+  title: String!
+  episodeNumber: Int!
+  videoUrl: String!
+  durationMinutes: Int!
+  synopsis: String
+  createdAt: Timestamp!
+}
+
+type WatchHistory @table(key: ["user", "episode"]) {
+  user: User!
+  episode: Episode!
+  watchedAt: Timestamp!
+  progressSeconds: Int!
+}
+
+type FavoriteSeries @table(key: ["user", "series"]) {
+  user: User!
+  series: Series!
+  favoritedAt: Timestamp!
+}
+
+type SeriesReview @table(key: ["user", "series"]) {
+  user: User!
+  series: Series!
+  rating: Int!
+  comment: String
+  createdAt: Timestamp!
+}
+
+type EpisodeReview @table(key: ["user", "episode"]) {
+  user: User!
+  episode: Episode!
+  rating: Int!
+  comment: String
+  createdAt: Timestamp!
+}
